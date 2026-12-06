@@ -7,3 +7,5 @@ Web app de wingfoil pour les spots autour de Cannes : vent en direct, prévision
 - **Les réglages des alertes** : `alertes.json` (spot, vent minimum, rafales maximum, poids).
 
 Prévisions : [Open-Meteo](https://open-meteo.com). L'app aide à décider, elle ne remplace ni un bulletin marine ni le jugement sur place.
+
+Le site est servi depuis la branche `gh-pages` : après une modification sur `main`, pousser aussi `main` vers `gh-pages`.

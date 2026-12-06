@@ -172,7 +172,7 @@ ol.rules li{margin-bottom:10px;padding-left:4px}
   <!-- ============ DIRECT ============ -->
   <section data-tab="direct">
     <h2 style="margin-top:14px">En direct de Cannes</h2>
-    <p class="muted small">Webcams et station météo de la Ville de Cannes. Regarde la mer avant de charger la voiture.</p>
+    <p class="muted small">Les webcams de la Ville de Cannes. Regarde la mer avant de charger la voiture.</p>
     <div id="cams"></div>
   </section>
 
@@ -290,8 +290,7 @@ const MODELS = [["meteofrance_seamless","Météo-Fr."],["icon_seamless","ICON"],
 const CAMS = [
   {name:"Palm Beach", src:"https://www.youtube.com/embed/8cff6yAO9bw?autoplay=1&playsinline=1", url:"https://youtube.com/live/8cff6yAO9bw", note:"La pointe de la Croisette, face aux îles de Lérins."},
   {name:"Boulevard du Midi", src:"https://www.youtube.com/embed/live_stream?channel=UCZqr-kHlRzGyCgh7BHksSAw&autoplay=1&playsinline=1", url:"https://www.youtube.com/channel/UCZqr-kHlRzGyCgh7BHksSAw/live", note:"Côté La Bocca et Mandelieu."},
-  {name:"Quai Laubeuf", src:"https://www.youtube.com/embed/asO_10T0k2k?autoplay=1&playsinline=1", url:"https://youtube.com/live/asO_10T0k2k", note:"Le vieux port et la baie."},
-  {name:"Station météo, boulevard du Midi", tall:true, label:"Afficher le vent mesuré", src:"https://www.weatherlink.com/embeddablePage/show/44a2d6b116484f5a8013ffad079046b9/slim", url:"https://www.weatherlink.com/embeddablePage/show/44a2d6b116484f5a8013ffad079046b9/slim", note:"Le vent réellement mesuré sur place, pas une prévision. La station de Palm Beach est indiquée hors service par la Ville."}
+  {name:"Quai Laubeuf", src:"https://www.youtube.com/embed/asO_10T0k2k?autoplay=1&playsinline=1", url:"https://youtube.com/live/asO_10T0k2k", note:"Le vieux port et la baie."}
 ];
 const RACES = [
   {n:"Championnat du monde Wave GWA", where:"Sal, Cap-Vert", a:"2027-02-01", b:"2027-02-28", d:"Wave, fenêtre d'attente"},
@@ -457,7 +456,7 @@ function render(){
       <circle cx="150" cy="150" r="129" fill="none" stroke="var(--line)" stroke-width="1"/>
       <text class="card-pt" x="150" y="16" text-anchor="middle">N</text><text class="card-pt" x="292" y="155" text-anchor="middle">E</text>
       <text class="card-pt" x="150" y="296" text-anchor="middle">S</text><text class="card-pt" x="8" y="155" text-anchor="middle">O</text>
-      <g transform="rotate(${Math.round(d)} 150 150)"><path d="M150 62 L132 22 L150 31 L168 22 Z" fill="var(--ink)"/></g>
+      <g transform="rotate(${Math.round(d)} 150 150)"><path d="M150 62 L132 22 L150 31 L168 22 Z" fill="#10283A"/></g>
       <text class="spd" x="150" y="172" text-anchor="middle">${rnd(spd)}</text>
       <text class="unit" x="150" y="198" text-anchor="middle">nœuds, rafales ${rnd(gust)}</text>
     </svg>
