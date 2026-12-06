@@ -1,0 +1,37 @@
+name: Alertes de vent
+
+on:
+  schedule:
+    # Toutes les 30 minutes, de 5h à 21h en hiver et de 6h à 22h en été (heure de Paris). Les heures ci-dessous sont en UTC.
+    - cron: "7,37 4-20 * * *"
+  workflow_dispatch:
+    inputs:
+      test:
+        description: "Envoyer une notification de test"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  actions: write
+
+concurrency:
+  group: alertes
+  cancel-in-progress: false
+
+jobs:
+  vent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Regarder le vent et prévenir
+        run: node scripts/alertes.mjs
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          TEST: ${{ inputs.test }}
+      - name: Garder la planification active
+        # GitHub coupe les tâches planifiées d'un dépôt resté 60 jours sans activité.
+        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/alertes.yml/enable"
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -1,0 +1,8 @@
+{
+  "spot": {"name": "Cannes, Palm Beach", "lat": 43.5352, "lon": 7.0397, "off": [300, 50]},
+  "min": 12,
+  "max": 30,
+  "kg": 75,
+  "accord": 0.75,
+  "url": "https://bluedev-studio.github.io/ca-souffle/"
+}
